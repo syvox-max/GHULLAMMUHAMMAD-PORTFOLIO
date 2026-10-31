@@ -100,7 +100,7 @@ export default function App() {
       {/* Modal Quick Review Dialog */}
       <AnimatePresence>
         {isReviewModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -112,7 +112,7 @@ export default function App() {
               initial={{ opacity: 0, scale: 0.94, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 20 }}
-              className="relative w-full max-w-xl bg-[#171717] border border-neutral-800 rounded-3xl p-6 sm:p-8 z-10 shadow-2xl"
+              className="relative w-full max-w-xl bg-[#171717] border border-neutral-800 rounded-2xl sm:rounded-3xl p-4 xs:p-6 sm:p-8 z-10 shadow-2xl max-h-[90vh] overflow-y-auto my-auto"
             >
               <div className="flex items-center justify-between pb-3 mb-4 border-b border-neutral-800">
                 <span className="text-xs font-mono uppercase tracking-wider text-neutral-400">

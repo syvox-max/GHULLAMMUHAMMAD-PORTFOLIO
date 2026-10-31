@@ -30,10 +30,10 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#0e0e0e] border-t border-neutral-900 text-neutral-400 py-16 text-xs font-mono">
+    <footer className="bg-[#0e0e0e] border-t border-neutral-900 text-neutral-400 py-12 sm:py-16 text-xs font-mono">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-neutral-900">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 sm:pb-12 border-b border-neutral-900">
           
           {/* Brand Col */}
           <div className="md:col-span-2 space-y-3">
@@ -46,13 +46,13 @@ export default function Footer() {
             <p className="text-neutral-400 max-w-md text-xs leading-relaxed font-sans">
               Undergraduate in Biological Science at the University of Veterinary and Animal Sciences (UVAS), Lahore. Clinical lab intern at Mayo Hospital Lahore, low-level hardware diagnostics specialist, and Python LLM developer.
             </p>
-            <div className="flex items-center gap-3 pt-2 text-neutral-300">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2 text-neutral-300">
               <div className="flex items-center gap-1.5 bg-neutral-900 px-2.5 py-1 rounded border border-neutral-800">
-                <Clock className="w-3.5 h-3.5 text-emerald-400" />
+                <Clock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span>Lahore, PK: {localTime || 'PKT'}</span>
               </div>
               <div className="flex items-center gap-1.5 bg-neutral-900 px-2.5 py-1 rounded border border-neutral-800">
-                <MapPin className="w-3.5 h-3.5 text-neutral-400" />
+                <MapPin className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
                 <span>Pakistan</span>
               </div>
             </div>
@@ -152,12 +152,12 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-neutral-500 text-[11px]">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-neutral-500 text-[11px] text-center sm:text-left">
           <div>
             © {new Date().getFullYear()} Ghullam Muhammad. All rights reserved.
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4">
             <span>Built with React + Vite + Tailwind CSS</span>
             <button
               onClick={scrollToTop}

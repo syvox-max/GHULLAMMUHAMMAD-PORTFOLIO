@@ -135,11 +135,11 @@ export default function ReviewSystem({ reviews, onReviewsUpdated, isModal = fals
   ).toFixed(1);
 
   return (
-    <section id="reviews" className="py-24 bg-[#121212] relative border-t border-neutral-900">
+    <section id="reviews" className="py-16 sm:py-24 bg-[#121212] relative border-t border-neutral-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-6">
           <div>
             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-neutral-400 mb-2">
               <span className="text-white">//</span> 04. Community Feedback & Endorsements
@@ -147,21 +147,21 @@ export default function ReviewSystem({ reviews, onReviewsUpdated, isModal = fals
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
               Interactive Reviews & Feedback
             </h2>
-            <p className="mt-2 text-sm text-neutral-400 max-w-xl">
+            <p className="mt-2 text-xs sm:text-sm text-neutral-400 max-w-xl">
               Leave your feedback, rate collaborations, or share your thoughts. All reviews are stored in real-time in client persistence.
             </p>
           </div>
 
           {/* Average Rating Scorecard */}
-          <div className="flex items-center gap-4 p-4 rounded-2xl bg-neutral-900/90 border border-neutral-800 self-start md:self-auto shadow-md">
+          <div className="flex items-center gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-2xl bg-neutral-900/90 border border-neutral-800 w-full sm:w-auto shadow-md">
             <div className="text-center">
-              <span className="text-3xl font-extrabold text-white font-mono">{averageRating}</span>
-              <span className="text-xs text-neutral-500 block font-mono">/ 5.0</span>
+              <span className="text-2xl sm:text-3xl font-extrabold text-white font-mono">{averageRating}</span>
+              <span className="text-[11px] sm:text-xs text-neutral-500 block font-mono">/ 5.0</span>
             </div>
             <div className="border-l border-neutral-800 pl-3">
               <div className="flex items-center gap-1 text-amber-400 mb-0.5">
                 {[1, 2, 3, 4, 5].map((s) => (
-                  <Star key={s} className="w-4 h-4 fill-amber-400" />
+                  <Star key={s} className="w-3.5 sm:w-4 h-3.5 sm:h-4 fill-amber-400" />
                 ))}
               </div>
               <span className="text-[11px] font-mono text-neutral-400">
@@ -172,12 +172,12 @@ export default function ReviewSystem({ reviews, onReviewsUpdated, isModal = fals
         </div>
 
         {/* Main 2-Column Layout: Form on Left, Feed on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           
           {/* ========================================================================= */}
           {/* FORM: Leave a Review                                                     */}
           {/* ========================================================================= */}
-          <div className="lg:col-span-5 bg-[#171717] border border-neutral-800 rounded-3xl p-6 sm:p-7 shadow-xl">
+          <div className="lg:col-span-5 bg-[#171717] border border-neutral-800 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-xl">
             <div className="flex items-center gap-2.5 mb-5 pb-4 border-b border-neutral-800">
               <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white">
                 <MessageSquare className="w-4 h-4" />
@@ -209,26 +209,28 @@ export default function ReviewSystem({ reviews, onReviewsUpdated, isModal = fals
                   <label className="block text-xs font-mono uppercase text-neutral-400 mb-1.5">
                     Your Rating <span className="text-red-400">*</span>
                   </label>
-                  <div className="flex items-center gap-1.5">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <button
-                        type="button"
-                        key={star}
-                        onClick={() => setRating(star)}
-                        onMouseEnter={() => setHoverRating(star)}
-                        onMouseLeave={() => setHoverRating(0)}
-                        className="p-1 rounded-md hover:bg-white/5 transition text-neutral-600 focus:outline-none"
-                      >
-                        <Star
-                          className={`w-6 h-6 transition-colors ${
-                            (hoverRating || rating) >= star
-                              ? 'text-amber-400 fill-amber-400'
-                              : 'text-neutral-700'
-                          }`}
-                        />
-                      </button>
-                    ))}
-                    <span className="ml-2 text-xs font-mono text-neutral-300">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex items-center">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          type="button"
+                          key={star}
+                          onClick={() => setRating(star)}
+                          onMouseEnter={() => setHoverRating(star)}
+                          onMouseLeave={() => setHoverRating(0)}
+                          className="p-1 rounded-md hover:bg-white/5 transition text-neutral-600 focus:outline-none touch-manipulation"
+                        >
+                          <Star
+                            className={`w-6 h-6 transition-colors ${
+                              (hoverRating || rating) >= star
+                                ? 'text-amber-400 fill-amber-400'
+                                : 'text-neutral-700'
+                            }`}
+                          />
+                        </button>
+                      ))}
+                    </div>
+                    <span className="text-xs font-mono text-neutral-300 w-full xs:w-auto xs:ml-2 mt-1 xs:mt-0">
                       {ratingLabels[hoverRating || rating]}
                     </span>
                   </div>
@@ -244,7 +246,7 @@ export default function ReviewSystem({ reviews, onReviewsUpdated, isModal = fals
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Dr. Salman / Hamza Ali"
-                    className="w-full bg-neutral-900 border border-neutral-800 focus:border-white focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 transition"
+                    className="w-full bg-neutral-900 border border-neutral-800 focus:border-white focus:outline-none rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-white placeholder-neutral-600 transition"
                   />
                   {errors.name && <p className="text-xs text-red-400 mt-1 font-mono">{errors.name}</p>}
                 </div>
@@ -259,7 +261,7 @@ export default function ReviewSystem({ reviews, onReviewsUpdated, isModal = fals
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     placeholder="e.g. UVAS Classmate, Mayo Hospital Colleague, Client"
-                    className="w-full bg-neutral-900 border border-neutral-800 focus:border-white focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 transition"
+                    className="w-full bg-neutral-900 border border-neutral-800 focus:border-white focus:outline-none rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-white placeholder-neutral-600 transition"
                   />
                 </div>
 
@@ -273,7 +275,7 @@ export default function ReviewSystem({ reviews, onReviewsUpdated, isModal = fals
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     placeholder="Share your thoughts on Ghullam's biological science rigor, ThinkPad diagnostics, or collaborative spirit..."
-                    className="w-full bg-neutral-900 border border-neutral-800 focus:border-white focus:outline-none rounded-xl p-3.5 text-sm text-white placeholder-neutral-600 resize-none transition"
+                    className="w-full bg-neutral-900 border border-neutral-800 focus:border-white focus:outline-none rounded-xl p-3.5 text-base sm:text-sm text-white placeholder-neutral-600 resize-none transition"
                   />
                   {errors.comment && <p className="text-xs text-red-400 mt-1 font-mono">{errors.comment}</p>}
                 </div>

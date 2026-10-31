@@ -71,46 +71,46 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#121212] relative border-t border-neutral-900">
+    <section id="contact" className="py-16 sm:py-24 bg-[#121212] relative border-t border-neutral-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="bg-gradient-to-br from-[#181818] via-[#151515] to-[#121212] border border-neutral-800 rounded-3xl p-7 sm:p-10 shadow-2xl relative overflow-hidden">
+        <div className="bg-gradient-to-br from-[#181818] via-[#151515] to-[#121212] border border-neutral-800 rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden">
           
           {/* Subtle luminous halo accent in background */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-white/[0.02] rounded-full blur-3xl pointer-events-none" />
 
           {/* Section Header */}
-          <div className="relative z-10 max-w-xl mb-10">
+          <div className="relative z-10 max-w-xl mb-8 sm:mb-10">
             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-neutral-400 mb-2">
               <span className="text-white">//</span> 05. Direct Communications & Inquiries
             </div>
             <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
               Get In Touch & Send a Message
             </h3>
-            <p className="mt-2 text-sm text-neutral-400 leading-relaxed">
+            <p className="mt-2 text-xs sm:text-sm text-neutral-400 leading-relaxed">
               Have a question or opportunity regarding biological sciences, diagnostic laboratory procedures, or systems engineering? Drop a message below — saved directly to our secure Supabase database.
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-mono text-neutral-400">
+            <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-mono text-neutral-400">
               <span className="inline-flex items-center gap-1.5 bg-neutral-900 px-3 py-1.5 rounded-lg border border-neutral-800">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                 <span>Supabase Backend Connected</span>
               </span>
               <span className="inline-flex items-center gap-1.5 bg-neutral-900 px-3 py-1.5 rounded-lg border border-neutral-800">
-                <MapPin className="w-3.5 h-3.5 text-neutral-400" />
+                <MapPin className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
                 <span>Lahore, Pakistan</span>
               </span>
             </div>
           </div>
 
           {/* 2-Column Split: Direct Channels on Left, Interactive Form on Right */}
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             
             {/* Left 5 Cols: Direct Contact Cards */}
-            <div className="lg:col-span-5 space-y-4">
+            <div className="lg:col-span-5 space-y-3.5 sm:space-y-4">
               
               {/* 1. Email Card */}
-              <div className="group p-5 rounded-2xl bg-neutral-900/90 border border-neutral-800 hover:border-neutral-700 transition flex flex-col justify-between shadow-lg">
+              <div className="group p-4 xs:p-5 rounded-2xl bg-neutral-900/90 border border-neutral-800 hover:border-neutral-700 transition flex flex-col justify-between shadow-lg">
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2 text-neutral-400">
@@ -131,11 +131,11 @@ export default function ContactSection() {
                   <div className="my-2">
                     <a
                       href={`mailto:${emailAddress}`}
-                      className="text-sm sm:text-base font-mono font-bold text-white hover:text-neutral-300 transition block truncate"
+                      className="text-xs xs:text-sm sm:text-base font-mono font-bold text-white hover:text-neutral-300 transition block truncate"
                     >
                       {emailAddress}
                     </a>
-                    <span className="block text-[11px] font-mono text-neutral-500 mt-0.5">
+                    <span className="block text-[10px] sm:text-[11px] font-mono text-neutral-500 mt-0.5">
                       Primary Inbox • Fast Response
                     </span>
                   </div>
@@ -153,7 +153,7 @@ export default function ContactSection() {
               </div>
 
               {/* 2. Phone & WhatsApp Card */}
-              <div className="group p-5 rounded-2xl bg-neutral-900/90 border border-neutral-800 hover:border-neutral-700 transition flex flex-col justify-between shadow-lg">
+              <div className="group p-4 xs:p-5 rounded-2xl bg-neutral-900/90 border border-neutral-800 hover:border-neutral-700 transition flex flex-col justify-between shadow-lg">
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-2 text-neutral-400">
@@ -178,7 +178,7 @@ export default function ContactSection() {
                     >
                       {formattedPhone}
                     </a>
-                    <span className="block text-[11px] font-mono text-neutral-500 mt-0.5">
+                    <span className="block text-[10px] sm:text-[11px] font-mono text-neutral-500 mt-0.5">
                       Local: {phoneNumber}
                     </span>
                   </div>
@@ -187,7 +187,7 @@ export default function ContactSection() {
                 <div className="mt-3 pt-3 border-t border-neutral-800/80 flex items-center gap-2">
                   <a
                     href={`tel:${phoneNumber}`}
-                    className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-white/5 hover:bg-white/10 text-white text-xs font-mono transition border border-neutral-800"
+                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-white/5 hover:bg-white/10 text-white text-xs font-mono transition border border-neutral-800"
                   >
                     <PhoneCall className="w-3 h-3 text-neutral-300" />
                     <span>Call</span>
@@ -196,7 +196,7 @@ export default function ContactSection() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-neutral-800/80 hover:bg-neutral-800 text-neutral-200 hover:text-white text-xs font-mono border border-neutral-700/80 transition"
+                    className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg bg-neutral-800/80 hover:bg-neutral-800 text-neutral-200 hover:text-white text-xs font-mono border border-neutral-700/80 transition"
                   >
                     <WhatsappIcon className="w-3 h-3 text-neutral-300" />
                     <span>WhatsApp</span>
@@ -209,7 +209,7 @@ export default function ContactSection() {
                 href={linkedInUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-5 rounded-2xl bg-neutral-900/90 border border-neutral-800 hover:border-neutral-700 transition flex flex-col justify-between shadow-lg block"
+                className="group p-4 xs:p-5 rounded-2xl bg-neutral-900/90 border border-neutral-800 hover:border-neutral-700 transition flex flex-col justify-between shadow-lg block"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -241,7 +241,7 @@ export default function ContactSection() {
             </div>
 
             {/* Right 7 Cols: Interactive Contact Form saving to Supabase */}
-            <div className="lg:col-span-7 bg-[#171717] border border-neutral-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+            <div className="lg:col-span-7 bg-[#171717] border border-neutral-800 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl">
               <div className="flex items-center justify-between mb-6 pb-4 border-b border-neutral-800">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white">
@@ -288,7 +288,7 @@ export default function ContactSection() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Dr. Salman / Hamza"
-                        className="w-full bg-neutral-900 border border-neutral-800 focus:border-white focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 transition"
+                        className="w-full bg-neutral-900 border border-neutral-800 focus:border-white focus:outline-none rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-white placeholder-neutral-600 transition"
                       />
                     </div>
 
@@ -303,7 +303,7 @@ export default function ContactSection() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="your.email@example.com"
-                        className="w-full bg-neutral-900 border border-neutral-800 focus:border-white focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 transition"
+                        className="w-full bg-neutral-900 border border-neutral-800 focus:border-white focus:outline-none rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-white placeholder-neutral-600 transition"
                       />
                     </div>
                   </div>
@@ -318,7 +318,7 @@ export default function ContactSection() {
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="e.g. +92 300 1234567"
-                      className="w-full bg-neutral-900 border border-neutral-800 focus:border-white focus:outline-none rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 transition"
+                      className="w-full bg-neutral-900 border border-neutral-800 focus:border-white focus:outline-none rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-white placeholder-neutral-600 transition"
                     />
                   </div>
 
@@ -333,7 +333,7 @@ export default function ContactSection() {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Discuss collaboration, lab inquiries, ThinkPad diagnostics, or general questions..."
-                      className="w-full bg-neutral-900 border border-neutral-800 focus:border-white focus:outline-none rounded-xl p-3.5 text-sm text-white placeholder-neutral-600 resize-none transition"
+                      className="w-full bg-neutral-900 border border-neutral-800 focus:border-white focus:outline-none rounded-xl p-3.5 text-base sm:text-sm text-white placeholder-neutral-600 resize-none transition"
                     />
                   </div>
 

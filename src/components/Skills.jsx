@@ -110,11 +110,11 @@ Port Forwarding: Active [Local dev environments & remote diagnostics enabled]`,
   };
 
   return (
-    <section id="skills" className="py-24 bg-[#121212] relative border-t border-neutral-900">
+    <section id="skills" className="py-16 sm:py-24 bg-[#121212] relative border-t border-neutral-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-6">
           <div>
             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-neutral-400 mb-2">
               <span className="text-white">//</span> 02. Technical Architecture & Engineering
@@ -122,7 +122,7 @@ Port Forwarding: Active [Local dev environments & remote diagnostics enabled]`,
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
               Technical Stack & System Skills
             </h2>
-            <p className="mt-2 text-sm text-neutral-400 max-w-xl">
+            <p className="mt-2 text-xs sm:text-sm text-neutral-400 max-w-xl">
               From low-level Lenovo ThinkPad diagnostics and custom Linux environments to automated Python pipelines for LLMs and optical network administration.
             </p>
           </div>
@@ -132,9 +132,9 @@ Port Forwarding: Active [Local dev environments & remote diagnostics enabled]`,
             href="https://github.com/syvox-max"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 p-3 bg-neutral-900/90 hover:bg-neutral-850 border border-neutral-800 hover:border-neutral-700 rounded-xl transition group shadow-md self-start md:self-auto"
+            className="flex items-center gap-3 p-3 bg-neutral-900/90 hover:bg-neutral-850 border border-neutral-800 hover:border-neutral-700 rounded-xl transition group shadow-md w-full sm:w-auto"
           >
-            <div className="w-10 h-10 rounded-lg bg-black border border-neutral-700 flex items-center justify-center text-white group-hover:scale-105 transition">
+            <div className="w-10 h-10 rounded-lg bg-black border border-neutral-700 flex items-center justify-center text-white group-hover:scale-105 transition shrink-0">
               <GithubIcon className="w-5 h-5" />
             </div>
             <div>
@@ -150,7 +150,7 @@ Port Forwarding: Active [Local dev environments & remote diagnostics enabled]`,
         </div>
 
         {/* 4 Categorized Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-8 sm:mb-12">
           {skillsCategories.map((cat, idx) => {
             const Icon = cat.icon;
             return (
@@ -160,11 +160,11 @@ Port Forwarding: Active [Local dev environments & remote diagnostics enabled]`,
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="bg-[#171717] border border-neutral-800 rounded-2xl p-6 hover:border-neutral-700 transition shadow-lg flex flex-col justify-between"
+                className="bg-[#171717] border border-neutral-800 rounded-2xl p-5 sm:p-6 hover:border-neutral-700 transition shadow-lg flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white">
+                    <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>
@@ -173,17 +173,17 @@ Port Forwarding: Active [Local dev environments & remote diagnostics enabled]`,
                     </div>
                   </div>
 
-                  <div className="space-y-3 mt-5">
+                  <div className="space-y-3 mt-4 sm:mt-5">
                     {cat.skills.map((skill, sIdx) => (
                       <div
                         key={sIdx}
                         className="p-3 rounded-xl bg-neutral-900/60 border border-neutral-800/80 hover:border-neutral-700 transition"
                       >
-                        <div className="flex items-center justify-between mb-1">
+                        <div className="flex items-center justify-between gap-2 mb-1">
                           <span className="text-xs sm:text-sm font-semibold text-neutral-200">
                             {skill.name}
                           </span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-neutral-300 font-medium">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-neutral-300 font-medium shrink-0">
                             {skill.level}
                           </span>
                         </div>
@@ -204,30 +204,30 @@ Port Forwarding: Active [Local dev environments & remote diagnostics enabled]`,
         {/* ========================================================================= */}
         <div className="bg-[#141414] border border-neutral-800 rounded-2xl overflow-hidden shadow-2xl">
           {/* Terminal Title Bar */}
-          <div className="bg-[#1a1a1a] px-4 py-3 border-b border-neutral-800 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1.5 mr-2">
-                <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
-                <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
-                <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block" />
+          <div className="bg-[#1a1a1a] px-3.5 sm:px-4 py-3 border-b border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2 overflow-hidden">
+              <div className="flex items-center gap-1.5 mr-2 shrink-0">
+                <span className="w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-red-500/80 inline-block" />
+                <span className="w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-amber-500/80 inline-block" />
+                <span className="w-2.5 sm:w-3 h-2.5 sm:h-3 rounded-full bg-emerald-500/80 inline-block" />
               </div>
-              <span className="text-xs font-mono font-medium text-neutral-300 flex items-center gap-1.5">
-                <Terminal className="w-3.5 h-3.5 text-neutral-400" />
-                <span>ghullam@thinkpad-t480: ~ // live-hardware-telemetry</span>
+              <span className="text-xs font-mono font-medium text-neutral-300 flex items-center gap-1.5 truncate">
+                <Terminal className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+                <span className="truncate">ghullam@thinkpad-t480: ~ // live-telemetry</span>
               </span>
             </div>
 
             {/* Terminal Command Presets */}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full pb-1 sm:pb-0">
               {[
-                { id: 't480', label: 'ThinkPad T480 Diag' },
-                { id: 'ont', label: 'Huawei ONT Config' },
-                { id: 'llm', label: 'Python LLM Pipeline' },
+                { id: 't480', label: 'ThinkPad T480' },
+                { id: 'ont', label: 'Huawei ONT' },
+                { id: 'llm', label: 'Python LLM' },
               ].map((cmd) => (
                 <button
                   key={cmd.id}
                   onClick={() => setActiveTab(cmd.id)}
-                  className={`px-3 py-1 text-xs font-mono rounded-lg transition ${
+                  className={`px-2.5 xs:px-3 py-1 text-xs font-mono rounded-lg transition whitespace-nowrap shrink-0 ${
                     activeTab === cmd.id
                       ? 'bg-white text-black font-semibold'
                       : 'bg-neutral-800 text-neutral-400 hover:text-white'
@@ -240,12 +240,12 @@ Port Forwarding: Active [Local dev environments & remote diagnostics enabled]`,
           </div>
 
           {/* Terminal Screen Body */}
-          <div className="p-5 font-mono text-xs sm:text-sm text-neutral-300 bg-[#0e0e0e] overflow-x-auto leading-relaxed">
-            <pre className="whitespace-pre-wrap font-mono text-emerald-400/90 selection:bg-emerald-500 selection:text-black">
+          <div className="p-4 sm:p-5 font-mono text-[11px] sm:text-xs md:text-sm text-neutral-300 bg-[#0e0e0e] overflow-x-auto leading-relaxed">
+            <pre className="whitespace-pre-wrap font-mono text-emerald-400/90 selection:bg-emerald-500 selection:text-black break-words">
               {terminalCommands[activeTab]}
             </pre>
-            <div className="mt-4 flex items-center gap-2 text-neutral-500 text-xs">
-              <span className="animate-pulse text-emerald-400 font-bold">●</span>
+            <div className="mt-4 flex items-center gap-2 text-neutral-500 text-[10px] sm:text-xs">
+              <span className="animate-pulse text-emerald-400 font-bold shrink-0">●</span>
               <span>Hardware & software diagnostics verified under Zorin OS & ThinkPad T480 architecture</span>
             </div>
           </div>

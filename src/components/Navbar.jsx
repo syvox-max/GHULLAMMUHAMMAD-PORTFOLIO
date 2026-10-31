@@ -40,14 +40,14 @@ export default function Navbar({ visitorCount, onOpenReviewModal }) {
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand / Logo */}
         <a
           href="#hero"
           onClick={(e) => { e.preventDefault(); handleNavClick('#hero'); }}
-          className="group flex items-center gap-2.5 text-white"
+          className="group flex items-center gap-2 text-white shrink-0"
         >
-          <div className="font-mono text-xl font-bold tracking-tighter flex items-center gap-1 group-hover:text-white transition">
+          <div className="font-mono text-lg xs:text-xl font-bold tracking-tighter flex items-center gap-1 group-hover:text-white transition">
             <span className="text-neutral-500 font-mono">//</span>
             <span className="text-white">GM</span>
           </div>
@@ -71,12 +71,12 @@ export default function Navbar({ visitorCount, onOpenReviewModal }) {
         </nav>
 
         {/* Right Action Cluster: Live Visitor Badge + Monochromatic Connect Shortcuts */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex items-center gap-1.5 xs:gap-2 sm:gap-2.5">
           {/* Live Visitor Count Badge */}
           <a
             href="#visitor-counter"
             onClick={(e) => { e.preventDefault(); handleNavClick('#visitor-counter'); }}
-            className="flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-neutral-300 text-xs font-mono transition shadow-sm group"
+            className="flex items-center gap-1.5 xs:gap-2 px-2 xs:px-2.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-neutral-300 text-xs font-mono transition shadow-sm group shrink-0"
             title="Total Visitors"
           >
             <span className="relative flex h-2 w-2">
@@ -84,7 +84,7 @@ export default function Navbar({ visitorCount, onOpenReviewModal }) {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
             <span className="text-[11px] text-neutral-400 hidden xl:inline">Visitors:</span>
-            <span className="font-semibold text-white group-hover:text-neutral-100 transition">
+            <span className="font-semibold text-white group-hover:text-neutral-100 transition text-[11px] xs:text-xs">
               {visitorCount.toLocaleString()}
             </span>
           </a>
@@ -124,17 +124,18 @@ export default function Navbar({ visitorCount, onOpenReviewModal }) {
           {/* Feedback CTA */}
           <button
             onClick={onOpenReviewModal}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-white text-black hover:bg-neutral-200 transition font-sans shadow-sm"
+            className="flex items-center gap-1.5 px-2.5 xs:px-3.5 py-1.5 text-xs font-medium rounded-lg bg-white text-black hover:bg-neutral-200 transition font-sans shadow-sm shrink-0"
           >
             <MessageSquareHeart className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Review</span>
+            <span className="hidden xs:inline">Review</span>
           </button>
 
           {/* Mobile menu hamburger toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-1.5 md:hidden text-neutral-400 hover:text-white rounded-lg hover:bg-neutral-800 transition"
+            className="p-2 md:hidden text-neutral-400 hover:text-white rounded-lg hover:bg-neutral-800 transition shrink-0"
             aria-label="Toggle Navigation Menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
