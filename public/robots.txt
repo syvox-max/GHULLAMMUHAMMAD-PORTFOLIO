@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ghullammuhammad-public.vercel.app/sitemap.xml
